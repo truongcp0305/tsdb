@@ -1,0 +1,33 @@
+Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -benchmem -run=^$ -bench ^BenchmarkLoadSegmentWithOffsets$ tsdb
+
+goos: windows
+goarch: amd64
+pkg: tsdb
+cpu: 13th Gen Intel(R) Core(TM) i5-13400
+BenchmarkLoadSegmentWithOffsets-16    	    1214	   1024963 ns/op	  472778 B/op	   10699 allocs/op
+PASS
+ok  	tsdb	1.698s
+
+
+Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -benchmem -run=^$ -bench ^BenchmarkGetMetricRangeTimestamps$ tsdb
+
+goos: windows
+goarch: amd64
+pkg: tsdb
+cpu: 13th Gen Intel(R) Core(TM) i5-13400
+=== RUN   BenchmarkGetMetricRangeTimestamps
+BenchmarkGetMetricRangeTimestamps
+BenchmarkGetMetricRangeTimestamps-16
+    2073            560687 ns/op           62123 B/op        613 allocs/op
+PASS
+ok      tsdb    1.668s
+
+
+PS D:\dev\tsdb> go test -run=^$ -bench=BenchmarkGetMetricRangeTimestamps -memprofile='mem.out'
+goos: windows
+goarch: amd64
+pkg: tsdb
+cpu: 13th Gen Intel(R) Core(TM) i5-13400
+BenchmarkGetMetricRangeTimestamps-16                1131            992586 ns/op           99830 B/op        916 allocs/op
+PASS
+ok      tsdb    2.387s
